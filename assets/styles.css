@@ -257,3 +257,8 @@ p{margin:0 0 .85rem}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* هوية عامر كريم — البطاقة تفتح الموقع الرئيسي */
+a.who{text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px}
+a.who:hover strong{color:#FF8A5B}
+a.who:focus-visible{outline:2px solid #FF5C6E;outline-offset:3px;border-radius:10px}
