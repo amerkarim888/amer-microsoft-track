@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم — مسار مايكروسوفت</title>
+<meta name="description" content="أداة شخصية لحساب فرص مايكروسوفت المتاحة لعامر كريم: إيه المتاح النهاردة، وإيه اللي محتاج خطوة، وإيه الدليل الموجود.">
+<meta name="theme-color" content="#0B0708">
+<link rel="icon" href="assets/portrait.webp">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="idbar" id="idbar">
+  <div class="wrap idbar-in">
+    <div class="who">
+      <img class="avatar" src="assets/portrait.webp" alt="صورة عامر كريم" width="56" height="56">
+      <div class="who-t">
+        <strong>عامر كريم</strong>
+        <span>مسار مايكروسوفت — دليل شخصي مبني على شروط رسمية</span>
+      </div>
+    </div>
+    <div class="idbar-meta">
+      <span class="dot" aria-hidden="true"></span>
+      <span>آخر تحقق من المصادر: <b id="verifiedAt">1 يناير 2027</b></span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap">
+    <div class="hero-txt">
+      <p class="eyebrow">مش كتالوج. ده حساب.</p>
+      <h1>إيه المتاح لك فعلًا النهاردة، وإيه اللي واقف على شرط واحد</h1>
+      <p class="lede">
+        كل برنامج هنا متأكد من صفحة مايكروسوفت الرسمية، والشرط مكتوب بالنص، وتاريخ الفحص جنبه.
+        الأداة بتحسب حالتك انت: <b>متاح</b>، <b>محتاج خطوة</b>، أو <b>مش دلوقتي</b> — وبقولك السبب مش بس اللون.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="goNext" type="button">الخطوة الجاية</button>
+        <button class="btn btn-ghost" id="editProfile" type="button">تعديل ملفي</button>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </section>
+
+  <nav class="tabs wrap" role="tablist" aria-label="أقسام الأداة">
+    <button class="tab is-on" role="tab" aria-selected="true" data-tab="programs" type="button">الفرص</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="evidence" type="button">دليلي</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="log" type="button">سجل المساهمات</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="next" type="button">الخطوة الجاية</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="changes" type="button">ما تغيّر</button>
+  </nav>
+
+  <section class="panel wrap is-on" id="panel-programs" role="tabpanel" aria-labelledby="الفرص">
+    <div class="filters" role="group" aria-label="فلترة الفرص">
+      <button class="chip is-on" data-filter="all" type="button">الكل</button>
+      <button class="chip" data-filter="now" type="button">متاح الآن</button>
+      <button class="chip" data-filter="later" type="button">محتاج خطوة</button>
+    </div>
+    <div class="grid" id="programGrid"></div>
+    <p class="fine">
+      الحالة محسوبة من ملفك الحالي: <span id="profileLine"></span>.
+      الشرط اللي مش متحقق مكتوب في كارت البرنامج، والتفاصيل الكاملة بتفتح جوه الصفحة.
+    </p>
+  </section>
+
+  <section class="panel wrap" id="panel-evidence" role="tabpanel" aria-labelledby="دليلي">
+    <h2>دليلي — إيه اللي موجود فعلًا وممكن تشاور عليه</h2>
+    <p class="lede small">
+      الدليل يعني لينك يفتح، أو مستند بتقدر توريه. اللي مكتوب جنبه «بدون لينك عام» دليل ناقص لازم تكمله.
+      الربط بالاعتماد مايكروسوفتي <b>تقريبي</b> إلا لو مكتوب غير كده — ومفيش هنا أي ادعاء إنك خدت شهادة.
+    </p>
+    <div class="ev-summary" id="evSummary"></div>
+    <div class="ev-list" id="evList"></div>
+  </section>
+
+  <section class="panel wrap" id="panel-log" role="tabpanel" aria-labelledby="سجل المساهمات">
+    <h2>سجل المساهمات</h2>
+    <p class="lede small">
+      البرامج المجتمعية (زي MVP) بتتحاسب على مساهمات موثقة في آخر 12 شهر. السجل ده بيخليك تشوف الشهور المغطاة فعلًا بدل ما تفتكر.
+    </p>
+    <form class="log-form" id="logForm">
+      <div class="field">
+        <label for="logType">النوع</label>
+        <select id="logType" required>
+          <option value="article">مقال أو بوست تقني</option>
+          <option value="talk">ورشة أو محاضرة</option>
+          <option value="oss">مساهمة في مشروع مفتوح</option>
+          <option value="event">تنظيم أو حضور فعالية</option>
+          <option value="project">مشروع منشور بلينك</option>
+        </select>
+      </div>
+      <div class="field grow">
+        <label for="logTitle">العنوان</label>
+        <input id="logTitle" type="text" required maxlength="120" placeholder="مثال: ورشة أساسيات Git لطلبة المدرسة">
+      </div>
+      <div class="field">
+        <label for="logDate">التاريخ</label>
+        <input id="logDate" type="date" required>
+      </div>
+      <div class="field">
+        <label for="logMinutes">الدقائق</label>
+        <input id="logMinutes" type="number" min="5" max="6000" step="5" value="60" required>
+      </div>
+      <div class="field grow">
+        <label for="logLink">لينك (اختياري)</label>
+        <input id="logLink" type="url" placeholder="https://…">
+      </div>
+      <button class="btn btn-primary" type="submit">أضف</button>
+    </form>
+    <div class="log-stats" id="logStats"></div>
+    <ul class="log-list" id="logList"></ul>
+    <p class="fine" id="logEmpty">السجل فاضي دلوقتي — وده الوضع الحقيقي، مش عيب. أول إدخال هو أول دليل.</p>
+  </section>
+
+  <section class="panel wrap" id="panel-next" role="tabpanel" aria-labelledby="الخطوة الجاية">
+    <h2>الخطوة الجاية</h2>
+    <p class="lede small">اللي مش متاح بيتحوّل لخطوة، واللي متاح بيتحوّل لمهمة. علّم اللي خلصته وهيتحفظ على جهازك.</p>
+    <div class="progress" aria-hidden="true"><span id="progBar"></span></div>
+    <p class="fine" id="progText"></p>
+    <ul class="actions" id="actionList"></ul>
+  </section>
+
+  <section class="panel wrap" id="panel-changes" role="tabpanel" aria-labelledby="ما تغيّر">
+    <h2>ما تغيّر — حقائق بتلغي نصائح قديمة</h2>
+    <ul class="changes" id="changeList"></ul>
+  </section>
+
+  <footer class="wrap foot">
+    <p>
+      البيانات محفوظة على جهازك فقط (localStorage). مفيش تتبع ومفيش سيرفر.
+      الروابط الرسمية بتفتح في تاب جديد وبتتنقل باسمها، وكل باقي المحتوى بيفتح جوه الصفحة.
+    </p>
+    <p class="fine">
+      مفيش أي صلة رسمية بينك وبين مايكروسوفت، ومفيش شهادة أو أهلية إلا بدليل رسمي. الأسعار والمواعيد بتتغير — راجع المصدر قبل أي دفع.
+    </p>
+    <button class="btn btn-ghost" id="exportBtn" type="button">تصدير نسخة من بياناتي (JSON)</button>
+  </footer>
+
+</main>
+
+<!-- program drawer -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-backdrop" data-close></div>
+  <aside class="drawer-body" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow" id="drawerCat"></p>
+        <h2 id="drawerTitle"></h2>
+        <p class="drawer-sub" id="drawerSub"></p>
+      </div>
+      <button class="icon-btn" data-close type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+  </aside>
+</div>
+
+<!-- profile dialog -->
+<div class="drawer" id="profile" hidden>
+  <div class="drawer-backdrop" data-close-profile></div>
+  <aside class="drawer-body narrow" role="dialog" aria-modal="true" aria-labelledby="profileTitle" tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="profileTitle">ملفي</h2>
+      <button class="icon-btn" data-close-profile type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="drawer-content">
+      <p class="fine">الحالة بتتحسب من الحقول دي. عدّلها لو اتغيرت، والحالة هتتحدّث فورًا.</p>
+      <div class="field">
+        <label for="pStage">المرحلة الدراسية</label>
+        <select id="pStage">
+          <option value="secondary">ثانوي</option>
+          <option value="university">جامعة</option>
+          <option value="graduate">متخرج</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="pEmail"> عندي إيميل جامعي مفعّل</label>
+      <label class="check"><input type="checkbox" id="pCompany"> عندي شركة مسجّلة</label>
+      <div class="field">
+        <label for="pAge">السن</label>
+        <input id="pAge" type="number" min="14" max="80" step="1">
+      </div>
+      <button class="btn btn-primary" id="saveProfile" type="button">احفظ</button>
+    </div>
+  </aside>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
